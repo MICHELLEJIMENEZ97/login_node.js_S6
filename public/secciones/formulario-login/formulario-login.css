@@ -1,0 +1,47 @@
+/* contenedor del formulario, organizado en columna usando flex */
+#loginForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* cada campo agrupa su etiqueta y su input en columna */
+.campo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo-formulario label {
+  color: var(--color-azul);
+  font-size: 0.9rem;
+}
+
+.campo-formulario input {
+  padding: 10px;
+  border: 1px solid var(--color-azul-pastel);
+  border-radius: 6px;
+  background-color: var(--color-lila);
+  color: var(--color-texto);
+}
+
+.campo-formulario input:focus {
+  outline: none;
+  border-color: var(--color-azul);
+}
+
+/* boton para enviar el formulario */
+#loginForm button {
+  padding: 10px;
+  background-color: var(--color-azul);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+#loginForm button:hover {
+  background-color: var(--color-morado-suave);
+}

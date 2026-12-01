@@ -1,0 +1,63 @@
+/* variables de color del proyecto, de aqui toman color todas las secciones */
+:root {
+  --color-fondo: #F6F2FC;
+  --color-texto: #4B3D6E;
+  --color-azul: #3E5C86;
+  --color-azul-pastel: #A9C8E8;
+  --color-morado-suave: #B9A6DE;
+  --color-lila: #D9CCF0;
+  --color-error: #B3261E;
+}
+
+/* reset basico para que todos los navegadores se vean parecido */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* estilos generales del body, aqui se aplica el fondo y el texto base */
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* contenedor principal que agrupa todas las secciones de la pagina */
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(75, 61, 110, 0.15);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* enlace secundario que se repite en varias paginas (ir a registro, volver al login) */
+.enlace-secundario {
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.enlace-secundario a {
+  color: var(--color-azul);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.enlace-secundario a:hover {
+  text-decoration: underline;
+}
+
+/* clase para ocultar secciones, por ejemplo al cambiar entre vistas */
+.oculto {
+  display: none;
+}

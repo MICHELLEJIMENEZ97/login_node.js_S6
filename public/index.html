@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>login</title>
+
+  <!-- hoja de estilos base con las variables de color -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- estilos de cada seccion, cada una con su propio archivo -->
+  <link rel="stylesheet" href="secciones/encabezado/encabezado.css">
+  <link rel="stylesheet" href="secciones/formulario-login/formulario-login.css">
+  <link rel="stylesheet" href="secciones/mensaje/mensaje.css">
+  <link rel="stylesheet" href="secciones/estado-conexion/estado-conexion.css">
+</head>
+<body>
+
+  <!-- contenedor principal que agrupa todas las secciones de la pagina -->
+  <div class="contenedor-principal">
+
+    <!-- seccion del encabezado con el titulo de la pagina -->
+    <header id="encabezado">
+      <h1>iniciar sesion</h1>
+      <p>ingresa tus datos para continuar</p>
+    </header>
+
+    <!-- aqui se inserta el formulario de login, viene de su propio archivo html -->
+    <div id="contenedor-formulario-login"></div>
+
+    <!-- seccion que muestra el estado de la conexion con la base de datos -->
+    <div id="estado-conexion">
+      <p id="estado-conexion-texto">verificando conexion...</p>
+    </div>
+
+  </div>
+
+  <!-- script que trae el fragmento del formulario y lo mete en la pagina -->
+  <script type="module">
+    // cargamos el fragmento html del formulario de login y lo insertamos en su contenedor
+    async function cargarFormularioLogin() {
+      const respuesta = await fetch('secciones/formulario-login/formulario-login.html');
+      const html = await respuesta.text();
+      document.getElementById('contenedor-formulario-login').innerHTML = html;
+
+      // una vez insertado el formulario en el dom, cargamos su script
+      const script = document.createElement('script');
+      script.src = 'secciones/formulario-login/formulario-login.js';
+      document.body.appendChild(script);
+    }
+
+    cargarFormularioLogin();
+  </script>
+
+  <!-- script del estado de conexion, se ejecuta directo porque su html ya esta en esta pagina -->
+  <script src="secciones/estado-conexion/estado-conexion.js"></script>
+
+</body>
+</html>

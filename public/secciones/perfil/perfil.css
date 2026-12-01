@@ -1,0 +1,106 @@
+/* contenedor de la vista de solo lectura del perfil, en columna y centrado */
+#vista-perfil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* esta regla necesita el id junto con el atributo para ganarle en especificidad
+   a la regla de arriba y poder ocultar la vista o el formulario de verdad */
+#vista-perfil[hidden],
+#edicionForm[hidden] {
+  display: none;
+}
+
+/* avatar grande que representa al usuario */
+#avatar-grande {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+#vista-perfil p {
+  text-align: center;
+  color: var(--color-texto);
+}
+
+#perfil-nombre-completo {
+  font-size: 1.2rem;
+  color: var(--color-azul);
+  font-weight: bold;
+}
+
+/* fila de botones, tanto en la vista de lectura como en la de edicion */
+.botones-perfil {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.botones-perfil button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: white;
+  background-color: var(--color-azul);
+}
+
+.botones-perfil button:hover {
+  background-color: var(--color-morado-suave);
+}
+
+/* el boton de cancelar se distingue un poco del resto */
+#btnCancelar {
+  background-color: var(--color-azul-pastel);
+  color: var(--color-texto);
+}
+
+/* formulario de edicion, se acomoda igual que los demas formularios del proyecto */
+#edicionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* contenedor de los botones de radio para elegir el avatar en la edicion */
+#selector-avatar-edicion {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+#selector-avatar-edicion legend {
+  color: var(--color-azul);
+  font-size: 0.9rem;
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.opcion-avatar input[type="radio"] {
+  display: none;
+}
+
+.opcion-avatar span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 1.4rem;
+  border-radius: 8px;
+  border: 2px solid var(--color-azul-pastel);
+  background-color: var(--color-lila);
+  cursor: pointer;
+}
+
+.opcion-avatar input[type="radio"]:checked + span {
+  border-color: var(--color-azul);
+  background-color: var(--color-azul-pastel);
+}

@@ -1,0 +1,7 @@
+/* caja donde se muestra el resultado del inicio de sesion */
+#mensaje {
+  text-align: center;
+  font-size: 0.9rem;
+  min-height: 20px;
+  color: var(--color-azul);
+}

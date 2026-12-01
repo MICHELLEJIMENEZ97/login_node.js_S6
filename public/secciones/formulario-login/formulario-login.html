@@ -1,0 +1,20 @@
+<!-- fragmento con el formulario de inicio de sesion, index.html lo inserta dentro de su contenedor -->
+<form id="loginForm">
+  <div class="campo-formulario">
+    <label for="username">usuario</label>
+    <input type="text" id="username" name="username" required>
+  </div>
+
+  <div class="campo-formulario">
+    <label for="password">contraseña</label>
+    <input type="password" id="password" name="password" required>
+  </div>
+
+  <button type="submit">iniciar sesion</button>
+</form>
+
+<!-- aqui se muestra el resultado del intento de inicio de sesion -->
+<div id="mensaje"></div>
+
+<!-- enlace hacia la pagina de registro, para quien todavia no tiene cuenta -->
+<p class="enlace-secundario">¿No tienes cuenta? <a href="registro.html">Regístrate</a></p>

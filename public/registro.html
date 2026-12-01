@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>registro</title>
+
+  <!-- hoja de estilos base con las variables de color -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- estilos de las secciones que usa esta pagina -->
+  <link rel="stylesheet" href="secciones/encabezado/encabezado.css">
+  <link rel="stylesheet" href="secciones/formulario-registro/formulario-registro.css">
+  <link rel="stylesheet" href="secciones/mensaje/mensaje.css">
+</head>
+<body>
+
+  <!-- contenedor principal que agrupa todas las secciones de la pagina -->
+  <div class="contenedor-principal">
+
+    <!-- seccion del encabezado con el titulo de la pagina -->
+    <header id="encabezado">
+      <h1>crear cuenta</h1>
+      <p>registra tus datos para continuar</p>
+    </header>
+
+    <!-- seccion del formulario de registro -->
+    <div id="formulario-registro">
+      <form id="registroForm">
+        <div class="campo-formulario">
+          <label for="nombres">nombres</label>
+          <input type="text" id="nombres" name="nombres" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="apellidos">apellidos</label>
+          <input type="text" id="apellidos" name="apellidos" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="fecha_nacimiento">fecha de nacimiento</label>
+          <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+          <span class="error-campo" id="error-fecha_nacimiento"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="correo">correo</label>
+          <input type="email" id="correo" name="correo" required>
+          <span class="error-campo" id="error-correo"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="username">usuario</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="password">contraseña</label>
+          <input type="password" id="password" name="password" required minlength="6">
+        </div>
+
+        <div class="campo-formulario">
+          <label for="confirmarPassword">confirmar contraseña</label>
+          <input type="password" id="confirmarPassword" name="confirmarPassword" required minlength="6">
+          <span class="error-campo" id="error-confirmarPassword"></span>
+        </div>
+
+        <!-- seleccion del avatar, el usuario elige uno de los emojis permitidos -->
+        <fieldset id="selector-avatar">
+          <legend>elige tu avatar</legend>
+
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🙂" checked>
+            <span>🙂</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🐶">
+            <span>🐶</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🐱">
+            <span>🐱</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🦊">
+            <span>🦊</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🐼">
+            <span>🐼</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🌟">
+            <span>🌟</span>
+          </label>
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="🎧">
+            <span>🎧</span>
+          </label>
+        </fieldset>
+
+        <button type="submit">crear cuenta</button>
+      </form>
+
+      <!-- aqui se muestra el resultado del intento de registro -->
+      <div id="mensaje"></div>
+
+      <!-- enlace para volver a la pagina de login, sirve tambien tras crear la cuenta -->
+      <p class="enlace-secundario"><a href="index.html">volver al inicio de sesión</a></p>
+    </div>
+
+  </div>
+
+  <!-- script del formulario de registro -->
+  <script src="secciones/formulario-registro/formulario-registro.js"></script>
+
+</body>
+</html>

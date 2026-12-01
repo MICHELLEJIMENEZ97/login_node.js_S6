@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>perfil</title>
+
+  <!-- hoja de estilos base con las variables de color -->
+  <link rel="stylesheet" href="css/estilos.css">
+
+  <!-- estilos de las secciones que usa esta pagina -->
+  <link rel="stylesheet" href="secciones/encabezado/encabezado.css">
+  <link rel="stylesheet" href="secciones/perfil/perfil.css">
+  <link rel="stylesheet" href="secciones/mensaje/mensaje.css">
+</head>
+<body>
+
+  <!-- contenedor principal que agrupa todas las secciones de la pagina -->
+  <div class="contenedor-principal">
+
+    <!-- seccion del encabezado con el titulo de la pagina -->
+    <header id="encabezado">
+      <h1>mi perfil</h1>
+      <p>informacion de tu cuenta</p>
+    </header>
+
+    <!-- vista de solo lectura con los datos del usuario -->
+    <div id="vista-perfil">
+      <div id="avatar-grande"></div>
+      <p id="perfil-nombre-completo"></p>
+      <p id="perfil-usuario"></p>
+      <p id="perfil-correo"></p>
+      <p id="perfil-fecha-nacimiento"></p>
+
+      <div class="botones-perfil">
+        <button id="btnEditar">editar datos</button>
+        <button id="btnCerrarSesion">cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- formulario de edicion, oculto hasta que se pide editar -->
+    <form id="edicionForm" hidden>
+      <div class="campo-formulario">
+        <label for="editarNombres">nombres</label>
+        <input type="text" id="editarNombres" name="nombres" required>
+      </div>
+
+      <div class="campo-formulario">
+        <label for="editarApellidos">apellidos</label>
+        <input type="text" id="editarApellidos" name="apellidos" required>
+      </div>
+
+      <div class="campo-formulario">
+        <label for="editarFechaNacimiento">fecha de nacimiento</label>
+        <input type="date" id="editarFechaNacimiento" name="fecha_nacimiento" required>
+      </div>
+
+      <div class="campo-formulario">
+        <label for="editarCorreo">correo</label>
+        <input type="email" id="editarCorreo" name="correo" required>
+      </div>
+
+      <!-- seleccion del avatar, igual que en el registro -->
+      <fieldset id="selector-avatar-edicion">
+        <legend>elige tu avatar</legend>
+
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🙂">
+          <span>🙂</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🐶">
+          <span>🐶</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🐱">
+          <span>🐱</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🦊">
+          <span>🦊</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🐼">
+          <span>🐼</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🌟">
+          <span>🌟</span>
+        </label>
+        <label class="opcion-avatar">
+          <input type="radio" name="avatar" value="🎧">
+          <span>🎧</span>
+        </label>
+      </fieldset>
+
+      <div class="botones-perfil">
+        <button type="submit" id="btnGuardar">guardar cambios</button>
+        <button type="button" id="btnCancelar">cancelar</button>
+      </div>
+    </form>
+
+    <!-- aqui se muestra el resultado de guardar los cambios -->
+    <div id="mensaje"></div>
+
+  </div>
+
+  <!-- script que trae los datos del perfil y maneja la edicion y el cierre de sesion -->
+  <script src="secciones/perfil/perfil.js"></script>
+
+</body>
+</html>
